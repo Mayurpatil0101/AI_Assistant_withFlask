@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="{{url_for('static' ,filename = 'style.css')}}">
+</head>
+
+<body>
+  <h1 class="mean-heading">AI personal assistant</h1>
+  <div class="container">
+    <h2>Ask anything</h2>
+    <form id="ask-form">
+      <input class="ask-query" name="question" placeholder="Ask anything.." required>
+      <button id="submit">Ask</button>
+    </form>
+    <p id="ask-loading" style="display: none;">Processing</p>
+    <p id="answer"></p>
+
+    <hr>
+
+    <h2>Summarize-mail</h2>
+    <form id="email-form">
+      <textarea class="Summarize-mail" name="email" placeholder="Paste your email.." required></textarea>
+      <button id="submit">Summarize</button>
+    </form>
+    <p id="summary-loading" style="display: none;">Processing</p>
+    <p id="summary"></p>
+  </div>
+
+  <script>
+    document.getElementById("ask-form").onsubmit = async (e) => {
+      e.preventDefault();
+      let formdata = new FormData(e.target);
+
+      let loading = document.getElementById("ask-loading");
+      loading.style.display = "block"; // show loader
+
+      let result = await fetch("/ask", {
+        method: "POST",
+        body: formdata
+      });
+
+      let data = await res.json();
+      document.getElementById("answer").innerText = data.response;
+      loading.style.display = "none";
+    };
+
+    document.getElementById("email-form").onsubmit = async (e) => {
+      e.preventDefault();
+      let formdata = new FormData(e.target);
+
+      let loading = document.getElementById("summary-loading");
+      loading.style.display = "block"; // show loader
+
+      let result = await fetch("/ask", {
+        method: "POST",
+        body: formdata
+      });
+
+      let data = await res.json();
+      document.getElementById("summary").innerText = data.response;
+      loading.style.display = "none";
+    };
+  </script>
+</body>
+
+</html>
